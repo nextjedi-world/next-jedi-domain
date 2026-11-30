@@ -52,7 +52,9 @@
             "styles": ["src/styles.css"],
             "define": {
               "SENTRY_DSN": "\"\"",
-              "SENTRY_ENVIRONMENT": "\"\""
+              "SENTRY_ENVIRONMENT": "\"\"",
+              "POSTHOG_KEY": "\"\"",
+              "POSTHOG_HOST": "\"\""
             }
           },
           "configurations": {

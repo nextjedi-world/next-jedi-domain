@@ -53,7 +53,7 @@
         <p class="form-sub">Can't find your answer? We'll get back to you within 48 hours.</p>
 
         <div class="form-card">
-          <form [formGroup]="contactForm" (ngSubmit)="onSubmitContact()">
+          <form data-track-form="support" [attr.data-track-app]="app.slug || null" [formGroup]="contactForm" (ngSubmit)="onSubmitContact()">
             <div class="form-group">
               <label class="form-label" for="cf-name">Your name</label>
               <input id="cf-name" class="form-control" type="text" formControlName="name"

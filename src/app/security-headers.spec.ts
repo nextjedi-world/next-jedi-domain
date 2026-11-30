@@ -27,6 +27,7 @@ describe('vercel.json security headers', () => {
     // Sign-in (OIDC discovery, token, JWKS) and platform-api calls from the browser.
     expect(directive('connect-src')).toContain('https://auth.nextjedi.com');
     expect(directive('connect-src')).toContain('https://api.nextjedi.com');
+    expect(directive('connect-src')).toContain('https://eu.i.posthog.com');
     // Payments are not wired yet; add the PayU hosts here when checkout ships (NJACC-66).
     expect(csp).not.toContain('razorpay');
     expect(csp).not.toContain('supabase');

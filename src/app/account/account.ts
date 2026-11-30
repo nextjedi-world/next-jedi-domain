@@ -1,3 +1,4 @@
+import { Analytics } from '../analytics/analytics';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -38,6 +39,7 @@ type Load<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; dat
 })
 export class AccountPage implements OnInit {
   protected auth = inject(AuthService);
+  private analytics = inject(Analytics);
   private api = inject(PlatformApi);
   private seo = inject(SeoService);
 
@@ -110,6 +112,7 @@ export class AccountPage implements OnInit {
   }
 
   protected signOut(): void {
+    this.analytics.capture('signed_out', {}, { transport: 'sendBeacon' });
     this.auth.signOut();
   }
 }

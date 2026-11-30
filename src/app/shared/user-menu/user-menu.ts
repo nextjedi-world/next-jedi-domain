@@ -1,3 +1,4 @@
+import { Analytics } from '../../analytics/analytics';
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, initials } from '../../core/auth/auth.service';
@@ -164,6 +165,7 @@ import { AuthService, initials } from '../../core/auth/auth.service';
 })
 export class UserMenuComponent {
   protected auth = inject(AuthService);
+  private analytics = inject(Analytics);
   protected router = inject(Router);
   private host = inject(ElementRef<HTMLElement>);
 
@@ -178,6 +180,7 @@ export class UserMenuComponent {
 
   protected signOut(): void {
     this.open.set(false);
+    this.analytics.capture('signed_out', {}, { transport: 'sendBeacon' });
     this.auth.signOut();
   }
 }

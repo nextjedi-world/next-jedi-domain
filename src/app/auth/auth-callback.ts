@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Analytics } from '../analytics/analytics';
 import { AuthService } from '../core/auth/auth.service';
 import { SeoService } from '../seo.service';
 
@@ -30,6 +31,7 @@ export class AuthCallbackPage implements OnInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private seo = inject(SeoService);
+  private analytics = inject(Analytics);
 
   protected readonly failed = signal(false);
 
@@ -41,8 +43,12 @@ export class AuthCallbackPage implements OnInit {
     });
     const { ok, returnUrl } = await this.auth.completeSignIn();
     if (ok) {
+      const sub = this.auth.user()?.sub;
+      if (sub && sub !== 'unknown') this.analytics.identify(sub);
+      this.analytics.capture('signed_in');
       void this.router.navigateByUrl(returnUrl, { replaceUrl: true });
     } else {
+      this.analytics.capture('sign_in_failed', { step: 'callback' });
       this.failed.set(true);
     }
   }

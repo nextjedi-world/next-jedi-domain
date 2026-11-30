@@ -236,62 +236,65 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     slug: 'terms',
     title: 'Terms & Conditions',
     eyebrow: 'Legal',
-    lastUpdated: 'July 17, 2026',
-    intro: `These Terms & Conditions govern your use of the websites, applications, and digital products offered by ${BUSINESS.legalName} ("we", "us", "our"), a ${BUSINESS.type} based in India. By accessing our sites or purchasing our products, you agree to these terms.`,
+    lastUpdated: 'November 30, 2026',
+    intro: `These terms cover the websites, apps and digital products of ${BUSINESS.legalName} ("we"), a ${BUSINESS.type} based in India. By using them, you agree to these terms.`,
     sections: [
       {
-        heading: '1. About Us',
+        heading: 'What we offer',
         paragraphs: [
-          `${BUSINESS.legalName} is a ${BUSINESS.type} that builds and sells digital products, including mobile applications and related digital services. You can reach us at ${BUSINESS.email}.`,
+          'Mobile apps and related digital services, some with in-app purchases or subscriptions. Features and prices are shown on each product page and may change without notice.',
         ],
       },
       {
-        heading: '2. Products & Services',
+        heading: 'Prices and payment',
         paragraphs: [
-          'We offer digital products such as mobile applications, in-app purchases, subscriptions, and related digital services. Product descriptions, features, and prices are shown on the respective product page and are subject to change without prior notice.',
+          'Prices are in Indian Rupees (₹) and include taxes, unless stated otherwise. When you pay, our payment partner handles the payment. We do not store your card or bank details.',
         ],
       },
       {
-        heading: '3. Pricing & Payment',
+        heading: 'Your licence',
         paragraphs: [
-          'All prices are listed in Indian Rupees (₹) unless stated otherwise and are inclusive of applicable taxes unless noted. Payments are processed securely through our payment gateway partner, Razorpay. We do not store your card or banking details on our servers.',
+          'When you buy a product, you get a personal licence to use it for its intended purpose. You cannot transfer it. You may not resell, redistribute, decompile or reverse-engineer our products, except where the law allows.',
         ],
       },
       {
-        heading: '4. Licence to Use',
+        heading: 'Fair use',
         paragraphs: [
-          'On purchase, you receive a personal, non-exclusive, non-transferable licence to use the product for its intended purpose. You may not resell, redistribute, decompile, or reverse-engineer our products except as permitted by law.',
+          'Do not misuse our products, try to get access you are not allowed, disrupt the service or use it for anything unlawful.',
         ],
       },
       {
-        heading: '5. Acceptable Use',
+        heading: 'Who owns what',
         paragraphs: [
-          'You agree not to misuse our products or services, attempt to gain unauthorised access, disrupt the service, or use it for any unlawful purpose.',
+          `Our content, trademarks, logos and software belong to ${BUSINESS.legalName} and are protected by law.`,
+          'Ideas you send us are ours to use, build and sell, without payment or credit to you. By sending an idea, you transfer to us any rights you have in it. Where a right cannot be transferred, you give us a permanent, worldwide, free licence to use it in any way, including selling products based on it.',
+          'Send only ideas that you have the right to share.',
         ],
       },
       {
-        heading: '6. Intellectual Property',
-        paragraphs: [
-          `All content, trademarks, logos, and software associated with our products are the property of ${BUSINESS.legalName} and are protected by applicable intellectual property laws.`,
+        heading: 'Privacy and refunds',
+        paragraphs: ['These pages are part of how we work with you:'],
+        links: [
+          { label: 'Privacy Policy', href: '/privacy' },
+          { label: 'Refund & Cancellation Policy', href: '/refund' },
         ],
       },
       {
-        heading: '7. Limitation of Liability',
+        heading: 'Liability',
         paragraphs: [
-          'Our products are provided on an "as is" basis. To the maximum extent permitted by law, we are not liable for any indirect, incidental, or consequential damages arising from the use of our products.',
+          'Our products are provided "as is". As far as the law allows, we are not liable for indirect, incidental or consequential damages from using them.',
         ],
       },
       {
-        heading: '8. Governing Law',
+        heading: 'Governing law',
         paragraphs: [
-          'These terms are governed by the laws of India. Any disputes are subject to the exclusive jurisdiction of the courts located in our registered place of business.',
+          'The laws of India govern these terms. Disputes go only to the courts at our registered place of business.',
         ],
       },
       {
-        heading: '9. Contact',
-        paragraphs: [
-          `For any questions about these terms, email us at ${BUSINESS.email}. We respond within 1–2 business days.`,
-        ],
+        heading: 'Contact',
+        paragraphs: [`Email ${BUSINESS.email}. We reply within 1 to 2 business days.`],
+        links: [{ label: BUSINESS.email, href: `mailto:${BUSINESS.email}` }],
       },
     ],
   },
