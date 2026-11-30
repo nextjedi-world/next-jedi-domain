@@ -1,29 +1,33 @@
 <div class="sub-page">
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="nav-brand" routerLink="/">
-        <span class="material-symbols-outlined brand-icon">grid_view</span>
-        <span class="brand-name">Next Jedi</span>
-      </a>
-      <div class="nav-app">
-        <span class="nav-sep">/</span>
-        <span class="nav-page-name">{{ doc?.title }}</span>
+  @if (!doc?.standalone) {
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="nav-brand" routerLink="/">
+          <span class="material-symbols-outlined brand-icon">grid_view</span>
+          <span class="brand-name">Next Jedi</span>
+        </a>
+        <div class="nav-app">
+          <span class="nav-sep">/</span>
+          <span class="nav-page-name">{{ doc?.title }}</span>
+        </div>
+        <nav class="nav-global-links">
+          <a class="nav-global-link" routerLink="/ideas">Ideas</a>
+          <a class="nav-global-link" routerLink="/aurora">Project Aurora</a>
+          <a class="nav-global-link" routerLink="/team">Meet the Team</a>
+        </nav>
+        <app-user-menu />
       </div>
-      <nav class="nav-global-links">
-        <a class="nav-global-link" routerLink="/ideas">Ideas</a>
-        <a class="nav-global-link" routerLink="/aurora">Project Aurora</a>
-        <a class="nav-global-link" routerLink="/team">Meet the Team</a>
-      </nav>
-      <app-user-menu />
-    </div>
-  </header>
+    </header>
+  }
 
   <main class="sub-content">
     <div class="sub-inner">
-      <a class="back-link" routerLink="/">
-        <span class="material-symbols-outlined">arrow_back</span>
-        Back to Next Jedi
-      </a>
+      @if (!doc?.standalone) {
+        <a class="back-link" routerLink="/">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Back to Next Jedi
+        </a>
+      }
 
       @if (doc) {
         <p class="sub-eyebrow">{{ doc.eyebrow }}</p>
@@ -67,5 +71,7 @@
     </div>
   </main>
 
-  <app-footer />
+  @if (!doc?.standalone) {
+    <app-footer />
+  }
 </div>

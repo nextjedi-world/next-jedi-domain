@@ -44,10 +44,13 @@ export const routes: Routes = [
     loadComponent: () => import('./account/account').then((m) => m.AccountPage),
   },
 
-  // Company privacy policy (NEX-1810): website + internal social publishing tool.
-  // Linked from LinkedIn, Google (YouTube API) and Meta app settings. Apps keep their own policies.
+  // Company privacy policy (NEX-1810): website, forms and sign-in. Apps keep their own policies.
   { path: 'privacy', component: SharedLegal, data: { legalDoc: 'privacy' } },
   { path: 'privacy-policy', redirectTo: 'privacy', pathMatch: 'full' },
+
+  // Policy of the social publishing tool: a standalone page for platform app settings
+  // (Google, LinkedIn, Meta). Deliberately not linked from the site.
+  { path: 'social/privacy', component: SharedLegal, data: { legalDoc: 'socialPrivacy' } },
 
   // Business-level legal pages (required for Razorpay KYC — present on every domain)
   { path: 'terms', component: SharedLegal, data: { legalDoc: 'terms' } },

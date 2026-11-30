@@ -13,6 +13,8 @@ export interface PageSeoConfig {
   image?: string;
   type?: 'website' | 'article';
   keywords?: string;
+  /** The page is not a Next Jedi page: keep the site name out of its title. */
+  standalone?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -22,7 +24,7 @@ export class SeoService {
   private document = inject(DOCUMENT);
 
   set(config: PageSeoConfig): void {
-    const fullTitle = config.title.includes(SITE_NAME)
+    const fullTitle = config.standalone || config.title.includes(SITE_NAME)
       ? config.title
       : `${config.title} | ${SITE_NAME}`;
     const url = `${SITE_URL}${config.path ?? '/'}`;
@@ -44,7 +46,10 @@ export class SeoService {
     this.metaService.updateTag({ property: 'og:url', content: url });
     this.metaService.updateTag({ property: 'og:image', content: image });
     this.metaService.updateTag({ property: 'og:type', content: config.type ?? 'website' });
-    this.metaService.updateTag({ property: 'og:site_name', content: SITE_NAME });
+    this.metaService.updateTag({
+      property: 'og:site_name',
+      content: config.standalone ? fullTitle : SITE_NAME,
+    });
 
     // Twitter / X
     this.metaService.updateTag({ name: 'twitter:title', content: fullTitle });

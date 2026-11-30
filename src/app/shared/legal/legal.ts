@@ -54,7 +54,8 @@ export class SharedLegal implements OnInit {
   ngOnInit(): void {
     if (!this.doc) return;
     this.seo.set({
-      title: `${this.doc.title} — Next Jedi`,
+      title: this.doc.standalone ? this.doc.title : `${this.doc.title} — Next Jedi`,
+      standalone: this.doc.standalone,
       description: this.doc.intro,
       path: `/${this.doc.slug}`,
     });
