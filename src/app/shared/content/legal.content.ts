@@ -157,6 +157,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
           { label: 'Hosting providers.', text: 'They run the systems behind our website, its forms and our sign-in service.' },
           { label: 'Cloud storage provider.', text: 'It may store media files that we publish.' },
           { label: 'AI service providers.', text: 'They may process our post text and comments on our own posts, to help us draft posts and replies. Comments can include other people\'s names and words. A person on our team approves each post and reply before it is posted.' },
+          { label: 'Messaging provider.', text: 'It carries draft posts, replies and media to our team for review. Reply drafts can include other people\'s names and words.' },
           { label: 'Legal requirements.', text: 'We will disclose data if the law requires it.' },
         ],
       },
