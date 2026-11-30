@@ -50,7 +50,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     slug: 'privacy',
     title: 'Privacy Policy',
     eyebrow: 'Legal',
-    lastUpdated: 'November 30, 2026',
+    lastUpdated: 'November 10, 2026',
     intro: `This policy explains what data ${BUSINESS.legalName} collects, why, and how we protect it. It covers our website nextjedi.com and our internal social publishing tool at ${SOCIAL_TOOL_URL}.`,
     sections: [
       {
@@ -148,7 +148,6 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         heading: '10. We do not sell or share your data',
         paragraphs: [
           'We do not sell any data. We do not share it with advertisers, data brokers or other third parties.',
-          'Providers that run parts of our website for us, named in section 13, receive only the data needed for that job.',
           'Data in the publishing tool leaves our server only when we publish to a platform. Then it goes to that platform, and only the data needed to publish.',
           'We will disclose data only if the law requires it.',
         ],
@@ -158,7 +157,6 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'We keep access tokens and account data while an account is connected.',
           'When an account is disconnected from the tool, or its access is revoked on the platform, we delete its tokens and the data we got from that platform within 30 days. This includes our backups.',
-          'How long we keep data from our website is described in section 13.',
           'Posts that were already published stay on the platform. To remove them, delete them on that platform.',
         ],
       },
@@ -172,15 +170,11 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: '13. Our website',
         paragraphs: [
-          'nextjedi.com does not set cookies itself and does not use advertising trackers. We use PostHog to see how the site is used, so that we can improve it and notice faults. PostHog processes this data for us on its servers in the European Union.',
-          'PostHog receives the pages you open and when you leave them, clicks on app store links, whether a form was started, sent or failed, sign-in steps, errors while loading data, the website and campaign that sent you, and your device, browser details, screen and window size, language, time zone and IP address (used to estimate your country or region). We remove advertising click IDs and search words before anything is sent. It does not receive your name, your email address or anything you type, we do not record your screen, and nothing is stored in your browser for this. If you are signed in, these events are linked to your account ID, except for the idea box. If your browser sends a Do Not Track signal, we collect nothing.',
+          'nextjedi.com does not set cookies itself and does not use analytics or advertising trackers. If we add analytics, we will update this policy first.',
           'Some pages have forms: an app waitlist, a beta tester sign-up, an early-adopter (founder spot) reservation, an idea box and a support form. If you fill one in, we collect what you type: usually your name, your email address, the app and platform you chose, and your message. The idea box does not ask for your name or email.',
-          'With each form entry, including the idea box, we also store your browser details and a scrambled form of your IP address, to limit abuse.',
-          'We keep form entries for 12 months from the day you send them, then delete them. Backup copies of the database are kept for 7 days.',
-          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. You can ask us to delete them sooner, as described in section 12.',
-          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. The sign-in service emails your sign-in code through Resend, and records your IP address and browser details to keep your account secure. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
-          'Vercel hosts our website. Form entries and your website account data are handled on Amazon Web Services in India. Our sign-in service runs on Microsoft Azure in India. These providers may keep standard server logs, such as IP addresses, for security and reliability.',
-          'Our website loads its fonts from Google Fonts, so Google receives your IP address and browser details.',
+          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. We delete them on request, as described in section 12.',
+          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
+          'Our hosting provider, Vercel, may keep standard server logs, such as IP addresses, for security and reliability.',
           'The social publishing tool sets a login cookie only in the browsers of our own team members.',
         ],
       },
@@ -194,8 +188,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: '15. Children',
         paragraphs: [
-          'Our website is suitable for all ages. If you are under 18, ask a parent or guardian before you send a form or sign in.',
-          'Our social publishing tool is not meant for children, and we do not knowingly collect data from children through it.',
+          'Our social publishing tool is not meant for children. We do not knowingly collect data from children.',
         ],
       },
       {
@@ -243,62 +236,65 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     slug: 'terms',
     title: 'Terms & Conditions',
     eyebrow: 'Legal',
-    lastUpdated: 'July 17, 2026',
-    intro: `These Terms & Conditions govern your use of the websites, applications, and digital products offered by ${BUSINESS.legalName} ("we", "us", "our"), a ${BUSINESS.type} based in India. By accessing our sites or purchasing our products, you agree to these terms.`,
+    lastUpdated: 'November 30, 2026',
+    intro: `These terms cover the websites, apps and digital products of ${BUSINESS.legalName} ("we"), a ${BUSINESS.type} based in India. By using them, you agree to these terms.`,
     sections: [
       {
-        heading: '1. About Us',
+        heading: 'What we offer',
         paragraphs: [
-          `${BUSINESS.legalName} is a ${BUSINESS.type} that builds and sells digital products, including mobile applications and related digital services. You can reach us at ${BUSINESS.email}.`,
+          'Mobile apps and related digital services, some with in-app purchases or subscriptions. Features and prices are shown on each product page and may change without notice.',
         ],
       },
       {
-        heading: '2. Products & Services',
+        heading: 'Prices and payment',
         paragraphs: [
-          'We offer digital products such as mobile applications, in-app purchases, subscriptions, and related digital services. Product descriptions, features, and prices are shown on the respective product page and are subject to change without prior notice.',
+          'Prices are in Indian Rupees (₹) and include taxes, unless stated otherwise. When you pay, our payment partner handles the payment. We do not store your card or bank details.',
         ],
       },
       {
-        heading: '3. Pricing & Payment',
+        heading: 'Your licence',
         paragraphs: [
-          'All prices are listed in Indian Rupees (₹) unless stated otherwise and are inclusive of applicable taxes unless noted. Payments are processed securely through our payment gateway partner, Razorpay. We do not store your card or banking details on our servers.',
+          'When you buy a product, you get a personal licence to use it for its intended purpose. You cannot transfer it. You may not resell, redistribute, decompile or reverse-engineer our products, except where the law allows.',
         ],
       },
       {
-        heading: '4. Licence to Use',
+        heading: 'Fair use',
         paragraphs: [
-          'On purchase, you receive a personal, non-exclusive, non-transferable licence to use the product for its intended purpose. You may not resell, redistribute, decompile, or reverse-engineer our products except as permitted by law.',
+          'Do not misuse our products, try to get access you are not allowed, disrupt the service or use it for anything unlawful.',
         ],
       },
       {
-        heading: '5. Acceptable Use',
+        heading: 'Who owns what',
         paragraphs: [
-          'You agree not to misuse our products or services, attempt to gain unauthorised access, disrupt the service, or use it for any unlawful purpose.',
+          `Our content, trademarks, logos and software belong to ${BUSINESS.legalName} and are protected by law.`,
+          'Ideas you send us are ours to use, build and sell, without payment or credit to you. By sending an idea, you transfer to us any rights you have in it. Where a right cannot be transferred, you give us a permanent, worldwide, free licence to use it in any way, including selling products based on it.',
+          'Send only ideas that you have the right to share.',
         ],
       },
       {
-        heading: '6. Intellectual Property',
-        paragraphs: [
-          `All content, trademarks, logos, and software associated with our products are the property of ${BUSINESS.legalName} and are protected by applicable intellectual property laws.`,
+        heading: 'Privacy and refunds',
+        paragraphs: ['These pages are part of how we work with you:'],
+        links: [
+          { label: 'Privacy Policy', href: '/privacy' },
+          { label: 'Refund & Cancellation Policy', href: '/refund' },
         ],
       },
       {
-        heading: '7. Limitation of Liability',
+        heading: 'Liability',
         paragraphs: [
-          'Our products are provided on an "as is" basis. To the maximum extent permitted by law, we are not liable for any indirect, incidental, or consequential damages arising from the use of our products.',
+          'Our products are provided "as is". As far as the law allows, we are not liable for indirect, incidental or consequential damages from using them.',
         ],
       },
       {
-        heading: '8. Governing Law',
+        heading: 'Governing law',
         paragraphs: [
-          'These terms are governed by the laws of India. Any disputes are subject to the exclusive jurisdiction of the courts located in our registered place of business.',
+          'The laws of India govern these terms. Disputes go only to the courts at our registered place of business.',
         ],
       },
       {
-        heading: '9. Contact',
-        paragraphs: [
-          `For any questions about these terms, email us at ${BUSINESS.email}. We respond within 1–2 business days.`,
-        ],
+        heading: 'Contact',
+        paragraphs: [`Email ${BUSINESS.email}. We reply within 1 to 2 business days.`],
+        links: [{ label: BUSINESS.email, href: `mailto:${BUSINESS.email}` }],
       },
     ],
   },

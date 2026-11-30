@@ -25,9 +25,8 @@ tags per page.
   Nothing is stored in the browser, so each full page load counts as a new anonymous visitor, and
   the sign-in steps before and after the Identity redirect cannot be joined per visitor. Never send
   names, email addresses or message text; `sanitize.ts` strips URL queries (campaign tags stay) and
-  drops ad click IDs and search words. The privacy policy promises that form entries are deleted
-  after 12 months; platform-api does not do this automatically yet.
-  Changing what is collected means updating section 13 of the privacy policy.
+  drops ad click IDs and search words. Analytics stays off until `POSTHOG_KEY` is set in Vercel; update the privacy policy first.
+  Changing what is collected means updating the privacy policy.
 
 ## Deploys
 
