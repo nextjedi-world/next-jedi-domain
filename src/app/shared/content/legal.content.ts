@@ -39,7 +39,6 @@ export const BUSINESS = {
   hours: 'Monday to Friday, 10:00 AM – 6:00 PM IST',
 };
 
-const SOCIAL_TOOL_URL = 'social-share.nextjedi.com';
 const GOOGLE_PERMISSIONS_URL = 'https://security.google.com/settings/security/permissions';
 
 export const LEGAL_DOCS: Record<string, LegalDoc> = {
@@ -50,13 +49,14 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     slug: 'privacy',
     title: 'Privacy Policy',
     eyebrow: 'Legal',
-    lastUpdated: 'November 10, 2026',
-    intro: `This policy explains what data ${BUSINESS.legalName} collects, why, and how we protect it. It covers our website nextjedi.com and our internal social publishing tool at ${SOCIAL_TOOL_URL}.`,
+    lastUpdated: 'November 30, 2026',
+    intro: `This policy explains what data ${BUSINESS.legalName} collects, why, and how we protect it. It covers our website nextjedi.com and our internal social publishing tool.`,
     sections: [
       {
         heading: '1. Who we are',
         paragraphs: [
           `${BUSINESS.legalName} is a ${BUSINESS.type} based in India. The proprietor is ${BUSINESS.proprietor}.`,
+          'The business is Udyam registered as an MSME (micro, small and medium enterprise) in India.',
           `${BUSINESS.legalName} is the data fiduciary for the data described here. You can reach us at ${BUSINESS.email}.`,
         ],
       },
@@ -70,7 +70,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: '3. Our social publishing tool',
         paragraphs: [
-          `We run a social publishing tool at ${SOCIAL_TOOL_URL}. It is a self-hosted copy of Postiz, an open-source app.`,
+          'We run our own social publishing tool.',
           'The tool is for internal use only. Public sign-up is turned off. Only members of our team can log in.',
           'We use it to write, schedule and publish posts to social media accounts that we own or manage. We do not offer it to anyone else.',
           'The tool can connect to these platforms: YouTube, LinkedIn, Facebook, Instagram, Threads and X.',
@@ -100,6 +100,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
           { text: 'Show which accounts are connected.' },
           { text: 'Show the status and statistics of our posts.' },
           { text: 'Read and reply to comments on our own posts.' },
+          { text: 'Draft posts and replies. A person on our team approves them before posting.' },
         ],
       },
       {
@@ -107,7 +108,8 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'Our tool uses YouTube API Services. By using our tool with YouTube, users agree to be bound by the YouTube Terms of Service. Google\'s Privacy Policy also applies to data handled through YouTube.',
           'With the channel owner\'s permission, the tool can upload videos, edit video details, read channel details, and read video statistics and comments. It does this only for channels we own or manage.',
-          'We store the access tokens and channel data on our own server. We do not sell this data or share it with anyone.',
+          'We store the access tokens and channel data on systems we control. We do not sell this data. We share it only as described in section 10.',
+          'AI service providers may process comments on our videos to help us draft replies, as described in section 10.',
           `You can revoke the tool's access at any time in your Google security settings: ${GOOGLE_PERMISSIONS_URL}. After you revoke access, we delete the data we got from YouTube within 30 days.`,
         ],
         links: [
@@ -130,26 +132,32 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'The tool uses Meta\'s APIs to publish to the Facebook Pages, Instagram accounts and Threads accounts we connect.',
           'From Meta we receive the account or Page ID, name, profile picture and access tokens. For our own posts, we also receive statistics and comments.',
-          'We use this data only to publish our posts, show their statistics, and read and reply to comments on them. Comments can include the names and words of other people. We use them only to respond on our own posts.',
-          'We do not use Meta data for advertising, and we do not sell or share it.',
+          'We use this data only to publish our posts, show their statistics, and read and reply to comments on them. Comments can include the names and words of other people. We use them only to respond on our own posts. AI service providers may process these comments to help us draft replies, as described in section 10.',
+          'We do not use Meta data for advertising, and we do not sell it. We share it only as described in section 10.',
           'You can remove the tool\'s access in your Facebook settings, under Business integrations, or in your Instagram settings, under Website permissions.',
         ],
       },
       {
         heading: '9. Where we store data',
         paragraphs: [
-          'The tool runs on a computer that we own and control. It is not hosted by a cloud provider. We reach it over HTTPS at ' + SOCIAL_TOOL_URL + '.',
-          'Access tokens and account data are stored in the tool\'s database on that computer. Only our team can access it.',
-          'We back up the database every night. The backups stay on the same computer, in a folder with restricted access. We keep only the latest 14 backups.',
-          'If we start storing media files with a cloud storage provider, we will update this policy first.',
+          'The publishing tool\'s access tokens and account data are stored on systems we control. Access is limited to our team.',
+          'We keep backups of this data on systems we control, with access limited to our team.',
+          'We may store media files that we publish with a cloud storage provider.',
         ],
       },
       {
-        heading: '10. We do not sell or share your data',
+        heading: '10. Selling and sharing data',
         paragraphs: [
-          'We do not sell any data. We do not share it with advertisers, data brokers or other third parties.',
-          'Data in the publishing tool leaves our server only when we publish to a platform. Then it goes to that platform, and only the data needed to publish.',
-          'We will disclose data only if the law requires it.',
+          'We do not sell any data. We do not share it with advertisers or data brokers.',
+          'We share data only as follows:',
+        ],
+        bullets: [
+          { label: 'Social platforms.', text: 'The publishing tool exchanges data with the platforms we connect, to publish, reply, and read information about our accounts and posts.' },
+          { label: 'Email delivery provider.', text: 'It processes email addresses to deliver our emails.' },
+          { label: 'Hosting providers.', text: 'They run the systems behind our website, its forms and our sign-in service.' },
+          { label: 'Cloud storage provider.', text: 'It may store media files that we publish.' },
+          { label: 'AI service providers.', text: 'They may process our post text and comments on our own posts, to help us draft posts and replies. Comments can include other people\'s names and words. A person on our team approves each post and reply before it is posted.' },
+          { label: 'Legal requirements.', text: 'We will disclose data if the law requires it.' },
         ],
       },
       {
@@ -172,9 +180,9 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'nextjedi.com does not set cookies itself and does not use analytics or advertising trackers. If we add analytics, we will update this policy first.',
           'Some pages have forms: an app waitlist, a beta tester sign-up, an early-adopter (founder spot) reservation, an idea box and a support form. If you fill one in, we collect what you type: usually your name, your email address, the app and platform you chose, and your message. The idea box does not ask for your name or email.',
-          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. We delete them on request, as described in section 12.',
-          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
-          'Our hosting provider, Vercel, may keep standard server logs, such as IP addresses, for security and reliability.',
+          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email delivery provider, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. We delete them on request, as described in section 12.',
+          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with our sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. While you are signed in, your browser keeps sign-in data, only to keep you signed in. Signing out removes it. Our sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
+          'Our hosting providers may keep standard server logs, such as IP addresses, for security and reliability.',
           'The social publishing tool sets a login cookie only in the browsers of our own team members.',
         ],
       },
