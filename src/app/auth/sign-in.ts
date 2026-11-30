@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Analytics } from '../analytics/analytics';
 import { AuthService, safeReturnUrl } from '../core/auth/auth.service';
 import { SeoService } from '../seo.service';
 
@@ -40,6 +41,7 @@ export class SignInPage implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private seo = inject(SeoService);
+  private analytics = inject(Analytics);
 
   protected readonly failed = signal(false);
   private returnUrl = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'));
@@ -55,14 +57,18 @@ export class SignInPage implements OnInit {
       void this.router.navigateByUrl(this.returnUrl);
       return;
     }
+    // The next step leaves the site, so give analytics a moment to load first.
+    if (this.analytics.enabled) await this.analytics.settled(800);
     this.go();
   }
 
   protected go(): void {
     this.failed.set(false);
     try {
+      this.analytics.capture('sign_in_started', {}, { transport: 'sendBeacon' });
       this.auth.signIn(this.returnUrl);
     } catch {
+      this.analytics.capture('sign_in_failed', { step: 'redirect' });
       this.failed.set(true);
     }
   }

@@ -65,7 +65,14 @@
       </div>
     </div>
   } @else {
-    <form class="ea-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <form
+      class="ea-form"
+      [attr.data-track-form]="kind()"
+      [attr.data-track-app]="product().id"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
       @if (signedInEmail(); as email) {
         <p class="ea-signed-in">
           <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>

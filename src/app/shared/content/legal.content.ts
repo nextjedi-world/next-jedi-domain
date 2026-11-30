@@ -50,7 +50,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
     slug: 'privacy',
     title: 'Privacy Policy',
     eyebrow: 'Legal',
-    lastUpdated: 'November 10, 2026',
+    lastUpdated: 'November 30, 2026',
     intro: `This policy explains what data ${BUSINESS.legalName} collects, why, and how we protect it. It covers our website nextjedi.com and our internal social publishing tool at ${SOCIAL_TOOL_URL}.`,
     sections: [
       {
@@ -148,6 +148,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         heading: '10. We do not sell or share your data',
         paragraphs: [
           'We do not sell any data. We do not share it with advertisers, data brokers or other third parties.',
+          'Providers that run parts of our website for us, named in section 13, receive only the data needed for that job.',
           'Data in the publishing tool leaves our server only when we publish to a platform. Then it goes to that platform, and only the data needed to publish.',
           'We will disclose data only if the law requires it.',
         ],
@@ -170,7 +171,8 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: '13. Our website',
         paragraphs: [
-          'nextjedi.com does not set cookies itself and does not use analytics or advertising trackers. If we add analytics, we will update this policy first.',
+          'nextjedi.com does not set cookies itself and does not use advertising trackers. We use PostHog to see how the site is used, so that we can improve it and notice faults. PostHog processes this data for us on its servers in the European Union.',
+          'PostHog receives the pages you open and when you leave them, clicks on app store links, whether a form was started, sent or failed, sign-in steps, errors while loading data, the site or campaign that sent you, and your device, browser, screen size, language and IP address (used to estimate your country or region). It does not receive your name, your email address or anything you type, we do not record your screen, and nothing is stored in your browser for this. If you are signed in, these events are linked to your account ID, except for the idea box. If your browser sends a Do Not Track signal, we collect nothing.',
           'Some pages have forms: an app waitlist, a beta tester sign-up, an early-adopter (founder spot) reservation, an idea box and a support form. If you fill one in, we collect what you type: usually your name, your email address, the app and platform you chose, and your message. The idea box does not ask for your name or email.',
           'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. We delete them on request, as described in section 12.',
           'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',

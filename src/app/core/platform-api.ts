@@ -1,8 +1,10 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+import { Analytics } from '../analytics/analytics';
 import { NJ_CONFIG } from './config';
 import { SKIP_AUTH } from './auth/skip-auth';
+import { toSubmitFailure } from './submission';
 import {
   CatalogProduct,
   CatalogResponse,
@@ -17,6 +19,7 @@ import {
 export class PlatformApi {
   private http = inject(HttpClient);
   private config = inject(NJ_CONFIG);
+  private analytics = inject(Analytics);
 
   private url(path: string): string {
     return this.config.platformApiUrl.replace(/\/+$/, '') + path;
@@ -41,11 +44,28 @@ export class PlatformApi {
     body: SubmissionRequest,
     options: { anonymous?: boolean } = {},
   ): Observable<SubmissionResponse> {
-    return this.http.post<SubmissionResponse>(
-      this.url('/v1/submissions'),
-      { ws: this.config.workspace, ...body },
-      { context: new HttpContext().set(SKIP_AUTH, !!options.anonymous) },
-    );
+    // Only the kind of form and the app are reported, never what was typed.
+    const form = { form: body.kind, ...(body.product ? { app: body.product } : {}) };
+    return this.http
+      .post<SubmissionResponse>(
+        this.url('/v1/submissions'),
+        { ws: this.config.workspace, ...body },
+        { context: new HttpContext().set(SKIP_AUTH, !!options.anonymous) },
+      )
+      .pipe(
+        tap({
+          next: () => {
+            this.analytics.capture('form_submitted', form);
+            if (body.kind === 'idea') this.analytics.capture('feedback_submitted', form);
+          },
+          error: (err: unknown) => {
+            const failure = toSubmitFailure(err);
+            const status =
+              failure.kind === 'error' ? failure.status : failure.kind === 'validation' ? 400 : 429;
+            this.analytics.capture('form_failed', { ...form, reason: failure.kind, status });
+          },
+        }),
+      );
   }
 
   mySubmissions(): Observable<MySubmissionsResponse> {

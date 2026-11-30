@@ -61,7 +61,7 @@ export type EarlyAccessPlatform = 'android' | 'ios';
                 (retry)="onSubmit()"
               />
 
-              <form class="waitlist-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+              <form class="waitlist-form" data-track-form="waitlist" [attr.data-track-app]="appSlug" [formGroup]="form" (ngSubmit)="onSubmit()">
                 <div class="field">
                   <label class="field-label">Name</label>
                   <input class="field-input" type="text" formControlName="name" placeholder="Your name" />
@@ -117,7 +117,7 @@ export type EarlyAccessPlatform = 'android' | 'ios';
               <p class="store-sub">
                 Opens the {{ storeName }}. If you're an approved tester you can install directly.
               </p>
-              <a class="btn-store" [href]="storeUrl" target="_blank" rel="noopener noreferrer">
+              <a class="btn-store" data-track-position="download_panel" [href]="storeUrl" target="_blank" rel="noopener noreferrer">
                 <span class="material-symbols-outlined">open_in_new</span>
                 Open {{ storeName }}
               </a>
@@ -140,7 +140,7 @@ export type EarlyAccessPlatform = 'android' | 'ios';
                 (retry)="onSubmit()"
               />
 
-              <form class="waitlist-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+              <form class="waitlist-form" data-track-form="tester" [attr.data-track-app]="appSlug" [formGroup]="form" (ngSubmit)="onSubmit()">
                 <div class="field">
                   <label class="field-label">Name</label>
                   <input class="field-input" type="text" formControlName="name" placeholder="Your name" />
@@ -195,7 +195,7 @@ export type EarlyAccessPlatform = 'android' | 'ios';
             <p class="store-sub">
               Available on the {{ storeName }}. Tap below to install.
             </p>
-            <a class="btn-store" [href]="storeUrl" target="_blank" rel="noopener noreferrer">
+            <a class="btn-store" data-track-position="download_panel" [href]="storeUrl" target="_blank" rel="noopener noreferrer">
               <span class="material-symbols-outlined">download</span>
               Download from {{ storeName }}
             </a>

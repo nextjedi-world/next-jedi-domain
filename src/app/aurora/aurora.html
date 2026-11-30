@@ -69,7 +69,7 @@
               </div>
             </div>
           } @else {
-            <form class="access-form" [formGroup]="waitlistForm" (ngSubmit)="onJoinWaitlist()">
+            <form class="access-form" data-track-form="waitlist" [formGroup]="waitlistForm" (ngSubmit)="onJoinWaitlist()">
               <app-form-error
                 [state]="waitlist.state()"
                 [otherErrors]="waitlist.otherErrors()"
@@ -193,7 +193,7 @@
                 </div>
               </div>
             } @else {
-              <form class="request-form" [formGroup]="ideaForm" (ngSubmit)="onSubmitIdea()">
+              <form class="request-form" data-track-form="idea" [formGroup]="ideaForm" (ngSubmit)="onSubmitIdea()">
                 <app-form-error
                   [state]="idea.state()"
                   [otherErrors]="idea.otherErrors()"
