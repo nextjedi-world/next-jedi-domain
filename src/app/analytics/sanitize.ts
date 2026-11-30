@@ -10,6 +10,22 @@ const CAMPAIGN_PARAMS = new Set([
 ]);
 
 /**
+ * Ad click identifiers and the search words PostHog reads from the page address or the referrer.
+ * It sends them as their own properties, so cleaning URLs is not enough. The list follows
+ * posthog-js; check it when upgrading the library.
+ */
+const BLOCKED_PROPERTIES = [
+  '_kx', 'ad_source', 'bfcid', 'dclid', 'epik', 'fbclid', 'gad_source', 'gbraid', 'gclid',
+  'gclsrc', 'igshid', 'irclid', 'li_fat_id', 'mc_cid', 'msclkid', 'oppref', 'ph_keyword', 'qclid',
+  'rdt_cid', 'sccid', 'ScCid', 'SsCid', 'sscid', 'ttclid', 'twclid', 'wbraid',
+];
+
+/** Also matches the copies PostHog keeps for the session and the first visit. */
+const BLOCKED_KEY = new RegExp(
+  '^([$]session_entry_|[$]initial_)?(' + BLOCKED_PROPERTIES.join('|') + ')$',
+);
+
+/**
  * Removes the fragment and every query parameter except campaign tags. The sign-in callback loses
  * its whole query: it carries the OIDC authorization code and state.
  */
@@ -31,13 +47,17 @@ export function sanitizeUrl(value: string): string {
   return url.toString();
 }
 
-/** Applies {@link sanitizeUrl} to every URL anywhere inside an event. */
+/** Cleans every URL anywhere inside an event and drops blocked properties. */
 export function scrub(value: unknown): unknown {
   if (typeof value === 'string')
     return /^https?:\/\//i.test(value) ? sanitizeUrl(value) : value;
   if (Array.isArray(value)) return value.map(scrub);
   if (value && Object.getPrototypeOf(value) === Object.prototype) {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, scrub(v)]));
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([k]) => !BLOCKED_KEY.test(k))
+        .map(([k, v]) => [k, scrub(v)]),
+    );
   }
   return value;
 }

@@ -158,6 +158,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'We keep access tokens and account data while an account is connected.',
           'When an account is disconnected from the tool, or its access is revoked on the platform, we delete its tokens and the data we got from that platform within 30 days. This includes our backups.',
+          'How long we keep data from our website is described in section 13.',
           'Posts that were already published stay on the platform. To remove them, delete them on that platform.',
         ],
       },
@@ -172,11 +173,14 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
         heading: '13. Our website',
         paragraphs: [
           'nextjedi.com does not set cookies itself and does not use advertising trackers. We use PostHog to see how the site is used, so that we can improve it and notice faults. PostHog processes this data for us on its servers in the European Union.',
-          'PostHog receives the pages you open and when you leave them, clicks on app store links, whether a form was started, sent or failed, sign-in steps, errors while loading data, the site or campaign that sent you, and your device, browser, screen size, language and IP address (used to estimate your country or region). It does not receive your name, your email address or anything you type, we do not record your screen, and nothing is stored in your browser for this. If you are signed in, these events are linked to your account ID, except for the idea box. If your browser sends a Do Not Track signal, we collect nothing.',
+          'PostHog receives the pages you open and when you leave them, clicks on app store links, whether a form was started, sent or failed, sign-in steps, errors while loading data, the website and campaign that sent you, and your device, browser details, screen and window size, language, time zone and IP address (used to estimate your country or region). We remove advertising click IDs and search words before anything is sent. It does not receive your name, your email address or anything you type, we do not record your screen, and nothing is stored in your browser for this. If you are signed in, these events are linked to your account ID, except for the idea box. If your browser sends a Do Not Track signal, we collect nothing.',
           'Some pages have forms: an app waitlist, a beta tester sign-up, an early-adopter (founder spot) reservation, an idea box and a support form. If you fill one in, we collect what you type: usually your name, your email address, the app and platform you chose, and your message. The idea box does not ask for your name or email.',
-          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. We delete them on request, as described in section 12.',
-          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
-          'Our hosting provider, Vercel, may keep standard server logs, such as IP addresses, for security and reliability.',
+          'With each form entry, including the idea box, we also store your browser details and a scrambled form of your IP address, to limit abuse.',
+          'We keep form entries for 12 months from the day you send them, then delete them. Backup copies of the database are kept for 7 days.',
+          'Form entries are stored by Next Jedi in its own database, which only our team can access. We send you a confirmation email through our email provider, Resend, which processes your email address only to deliver it. We use form entries only to reply to you, add you to the waitlist, tester list or founder list you asked for, and improve our apps. We do not sell them or share them with advertisers. You can ask us to delete them sooner, as described in section 12.',
+          'You can sign in to nextjedi.com with an email code or with Google. Signing in creates an account with NextJedi Identity, our own sign-in service, which stores your name, email address and, if you use Google, the basic profile Google shares (name, email and picture). Your account lets you see your reservations and messages, and links new form entries to it. The sign-in service emails your sign-in code through Resend, and records your IP address and browser details to keep your account secure. While you are signed in, your browser keeps the sign-in tokens in session storage for that tab; signing out removes them. The NextJedi Identity sign-in page sets its own cookie to keep you signed in there. You can ask us to delete your account at any time, as described in section 12.',
+          'Vercel hosts our website. Form entries and your website account data are handled on Amazon Web Services in India. Our sign-in service runs on Microsoft Azure in India. These providers may keep standard server logs, such as IP addresses, for security and reliability.',
+          'Our website loads its fonts from Google Fonts, so Google receives your IP address and browser details.',
           'The social publishing tool sets a login cookie only in the browsers of our own team members.',
         ],
       },
@@ -190,7 +194,8 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       {
         heading: '15. Children',
         paragraphs: [
-          'Our social publishing tool is not meant for children. We do not knowingly collect data from children.',
+          'Our website is suitable for all ages. If you are under 18, ask a parent or guardian before you send a form or sign in.',
+          'Our social publishing tool is not meant for children, and we do not knowingly collect data from children through it.',
         ],
       },
       {

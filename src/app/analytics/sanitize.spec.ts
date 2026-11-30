@@ -36,6 +36,28 @@ describe('scrub', () => {
   });
 });
 
+describe('scrub on ad ids and search words', () => {
+  it('drops them, including session and first-visit copies, and keeps campaign tags', () => {
+    expect(
+      scrub({
+        gclid: 'a',
+        $session_entry_fbclid: 'b',
+        $session_entry_ph_keyword: 'c',
+        $set_once: { $initial_msclkid: 'd', $initial_utm_source: 'news' },
+        ph_keyword: 'e',
+        utm_source: 'news',
+        token: 'phc_x',
+        platform: 'ios',
+      }),
+    ).toEqual({
+      $set_once: { $initial_utm_source: 'news' },
+      utm_source: 'news',
+      token: 'phc_x',
+      platform: 'ios',
+    });
+  });
+});
+
 describe('appFromPath', () => {
   it('names the app a page belongs to', () => {
     expect(appFromPath('/mindful-tennis/support')).toBe('mindful-tennis');
